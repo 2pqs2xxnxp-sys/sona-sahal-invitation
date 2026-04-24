@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sona & Sahal | Written in the Stars</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300&family=Montserrat:wght@200;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #121212; 
+            --gold: #C5A059;
+            --sage: #A1A17E;
+            --champagne: #D9C5A7;
+            --text-light: #E0E0E0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body { 
+            background-color: var(--bg); 
+            color: var(--text-light); 
+            font-family: 'Montserrat', sans-serif; 
+            text-align: center;
+        }
+
+        /* Hero Image - Optimized for the Illustration */
+        .hero-poster {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            padding-top: 20px;
+        }
+        
+        .hero-poster img {
+            width: 90%;
+            border-radius: 4px;
+            border: 1px solid var(--gold);
+            box-shadow: 0 0 30px rgba(197, 160, 89, 0.2);
+        }
+
+        h1 { 
+            font-family: 'Cormorant Garamond', serif; 
+            font-size: 2.8rem; 
+            font-weight: 300; 
+            color: var(--gold); 
+            margin: 20px 0 10px; 
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .quote { 
+            font-family: 'Cormorant Garamond', serif; 
+            font-style: italic; 
+            font-size: 1.1rem; 
+            max-width: 300px; 
+            margin: 20px auto; 
+            color: var(--champagne); 
+            line-height: 1.6;
+        }
+
+        /* Countdown Grid */
+        .countdown { display: flex; gap: 10px; justify-content: center; margin: 30px 0; }
+        .time-unit { 
+            background: rgba(197, 160, 89, 0.05); 
+            padding: 15px; border-radius: 4px; min-width: 70px;
+            border: 1px solid rgba(197, 160, 89, 0.2);
+        }
+        .time-unit span { display: block; font-size: 1.5rem; font-weight: 200; color: var(--gold); font-family: 'Cormorant Garamond', serif; }
+        .time-label { font-size: 0.55rem; text-transform: uppercase; letter-spacing: 1px; color: #888; }
+
+        /* Event Details */
+        .details { padding: 60px 20px; border-top: 1px solid rgba(197, 160, 89, 0.1); }
+        .venue-name { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: var(--sage); margin: 10px 0; }
+        
+        /* RSVP Buttons */
+        .rsvp-box { display: flex; flex-direction: column; gap: 12px; max-width: 300px; margin: 30px auto; }
+        .rsvp-link {
+            text-decoration: none;
+            padding: 18px;
+            border: 1px solid var(--sage);
+            color: var(--sage);
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+        .rsvp-link:active { background: var(--sage); color: #000; }
+
+        .dress-code { font-size: 0.85rem; color: var(--champagne); margin-top: 40px; padding: 20px; border: 1px dashed rgba(197, 160, 89, 0.3); }
+
+        /* Music Control */
+        #music-btn {
+            position: fixed; bottom: 20px; right: 20px; z-index: 1000;
+            background: rgba(18, 18, 18, 0.8); border: 1px solid var(--gold); 
+            color: var(--gold); padding: 10px 15px; border-radius: 30px;
+            font-size: 0.7rem; letter-spacing: 1px; backdrop-filter: blur(5px);
+        }
+    </style>
+</head>
+<body>
+
+    <button id="music-btn" onclick="toggleMusic()">🔊 PLAY ATMOSPHERE</button>
+    <audio id="invite-music" loop>
+        <source src="https://cdns-preview-4.dzcdn.net/stream/c-4df8d43d1a8e6f77341764619d08e5e1-3.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="hero-poster">
+        <p style="text-transform: uppercase; letter-spacing: 3px; font-size: 0.6rem; margin-bottom: 15px; color: #888;">The Wedding Reception of</p>
+        <img src="IMG_9900.jpeg" alt="Sona and Sahal">
+        <h1>Sona & Sahal</h1>
+    </div>
+
+    <div class="countdown">
+        <div class="time-unit"><span id="days">00</span><div class="time-label">Days</div></div>
+        <div class="time-unit"><span id="hours">00</span><div class="time-label">Hrs</div></div>
+        <div class="time-unit"><span id="mins">00</span><div class="time-label">Mins</div></div>
+    </div>
+
+    <p class="quote">“No chance. No coincidence.<br>Only what was always written,<br>now unfolding”</p>
+
+    <div class="details">
+        <p style="letter-spacing: 2px; font-size: 0.8rem; color: var(--gold);">SUNDAY, 24 MAY 2026</p>
+        <p>11:00 AM – 3:00 PM</p>
+        <h3 class="venue-name">Family Lounge Convention Center</h3>
+        <p style="font-size: 0.9rem;">Anakkayam, Malappuram</p>
+        
+        <a href="https://maps.app.goo.gl/9P8mJ3zNn8Z9vB8B8" target="_blank" style="color: var(--gold); text-decoration: none; font-size: 0.8rem; display: block; margin-top: 20px;">NAVIGATE TO VENUE 📍</a>
+
+        <div class="rsvp-box">
+            <a href="https://wa.me/919746321310?text=100%25%20In!%20Wouldn't%20miss%20it." class="rsvp-link">100% In</a>
+            <a href="https://wa.me/919746321310?text=Almost%20there%20(51-99%25).%20Trying%20my%20best!" class="rsvp-link">Almost There (51-99%)</a>
+            <a href="https://wa.me/919746321310?text=Low%20chances%20(0-50%25).%20I'll%20let%20you%20know." class="rsvp-link">Low Chances (0-50%)</a>
+        </div>
+
+        <div class="dress-code">
+            <p><strong>DRESS CODE</strong></p>
+            <p>Modest & Elegant Fusion</p>
+            <p style="color: var(--sage);">Earth Tones: Beige, Sage, Champagne</p>
+        </div>
+    </div>
+
+    <script>
+        const targetDate = new Date("May 24, 2026 11:00:00").getTime();
+        setInterval(function() {
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+            document.getElementById("days").innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+            document.getElementById("hours").innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            document.getElementById("mins").innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        }, 1000);
+
+        function toggleMusic() {
+            const audio = document.getElementById("invite-music");
+            const btn = document.getElementById("music-btn");
+            if (audio.paused) {
+                audio.play();
+                btn.innerText = "⏸ PAUSE";
+            } else {
+                audio.pause();
+                btn.innerText = "🔊 PLAY ATMOSPHERE";
+            }
+        }
+    </script>
+</body>
+</html>
